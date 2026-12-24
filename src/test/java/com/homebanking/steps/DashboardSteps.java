@@ -1,8 +1,8 @@
 package com.homebanking.steps;
 
 import com.homebanking.pages.DashboardPage;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Entonces;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.regex.Pattern;
 
@@ -16,27 +16,27 @@ public class DashboardSteps {
         this.dashboard = dashboard;
     }
 
-    @Cuando("oculta el saldo de {string}")
+    @When("the user hides the balance of {string}")
     public void hideBalance(String account) {
         dashboard.toggleBalance(account);
     }
 
-    @Cuando("restablece los saldos")
+    @When("the user resets the balances")
     public void resetBalances() {
         dashboard.resetBalances();
     }
 
-    @Entonces("el saldo de {string} es {string}")
+    @Then("the balance of {string} is {string}")
     public void balanceIs(String account, String amount) {
         assertThat(dashboard.balance(account)).containsText(amount);
     }
 
-    @Entonces("el saldo de {string} está oculto")
+    @Then("the balance of {string} is hidden")
     public void balanceIsHidden(String account) {
         assertThat(dashboard.balance(account)).hasClass(Pattern.compile("hidden-balance"));
     }
 
-    @Entonces("se listan {int} movimientos recientes")
+    @Then("{int} recent transactions are listed")
     public void recentTransactions(int count) {
         assertThat(dashboard.transactions()).hasCount(count);
     }

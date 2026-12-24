@@ -1,8 +1,8 @@
 package com.homebanking.steps;
 
 import com.homebanking.pages.CardsPage;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Entonces;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -14,7 +14,7 @@ public class CardsSteps {
         this.cards = cards;
     }
 
-    @Cuando("genera una tarjeta virtual para {string}")
+    @When("the user generates a virtual card for {string}")
     public void generate(String account) {
         int before = cards.cards().count();
         cards.selectAccount(account);
@@ -22,28 +22,28 @@ public class CardsSteps {
         assertThat(cards.cards()).hasCount(before + 1);
     }
 
-    @Cuando("elimina la primera tarjeta")
+    @When("the user deletes the first card")
     public void deleteFirst() {
         cards.deleteFirstCard();
     }
 
-    @Entonces("se muestra una tarjeta vinculada a {string}")
+    @Then("a card linked to {string} is displayed")
     public void cardLinkedTo(String accountSuffix) {
         assertThat(cards.cards()).hasCount(1);
         assertThat(cards.cardStatus()).containsText(accountSuffix);
     }
 
-    @Entonces("se listan {int} tarjetas virtuales")
+    @Then("{int} virtual cards are listed")
     public void cardsCount(int count) {
         assertThat(cards.cards()).hasCount(count);
     }
 
-    @Entonces("no hay tarjetas virtuales")
+    @Then("there are no virtual cards")
     public void noCards() {
         assertThat(cards.emptyState()).containsText("No tienes una tarjeta virtual activa");
     }
 
-    @Entonces("no se permite generar otra tarjeta")
+    @Then("generating another card is not allowed")
     public void cannotGenerate() {
         assertThat(cards.generateButton()).isHidden();
     }

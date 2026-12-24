@@ -1,46 +1,45 @@
-# language: es
 @login
-Característica: Inicio de sesión
-  Como cliente del banco
-  Quiero ingresar a mi home banking
-  Para operar con mis cuentas
+Feature: Login
+  As a bank customer
+  I want to log in to my home banking
+  So that I can operate with my accounts
 
-  Antecedentes:
-    Dado que el usuario está en la página de login
-
-  @smoke
-  Escenario: Login exitoso con credenciales válidas
-    Cuando ingresa con las credenciales válidas
-    Entonces accede al home banking como "Juan Pérez"
-
-  Esquema del escenario: Login fallido - <caso>
-    Cuando ingresa con usuario "<usuario>" y contraseña "<clave>"
-    Entonces se muestra el error de login "<mensaje>"
-
-    Ejemplos:
-      | caso                 | usuario   | clave  | mensaje                                                          |
-      | contraseña inválida  | wrong     | wrong  | Usuario o contraseña incorrectos. Intentos restantes: 2          |
-      | usuario inexistente  | noexiste  | 123456 | Usuario o contraseña incorrectos                                 |
-      | cuenta bloqueada     | locked    | locked | Tu cuenta ha sido bloqueada temporalmente. Contacta con soporte. |
-
-  Escenario: La cuenta se bloquea tras 3 intentos fallidos
-    Cuando ingresa 3 veces con usuario "wrong" y contraseña "wrong"
-    Entonces se muestra el error de login "Demasiados intentos fallidos. Tu cuenta ha sido bloqueada."
-
-  Escenario: "Recordarme" mantiene la sesión al recargar la página
-    Cuando ingresa con las credenciales válidas recordando la sesión
-    Y recarga la página
-    Entonces accede al home banking como "Juan Pérez"
-
-  Escenario: Sin "Recordarme" la sesión no se mantiene al recargar
-    Cuando ingresa con las credenciales válidas
-    Y accede al home banking como "Juan Pérez"
-    Y recarga la página
-    Entonces se muestra la página de login
+  Background:
+    Given the user is on the login page
 
   @smoke
-  Escenario: Cerrar sesión
-    Cuando ingresa con las credenciales válidas
-    Y cierra sesión
-    Entonces se muestra el mensaje "Sesión cerrada correctamente"
-    Y se muestra la página de login
+  Scenario: Successful login with valid credentials
+    When the user logs in with valid credentials
+    Then the user enters the home banking as "Juan Pérez"
+
+  Scenario Outline: Failed login - <case>
+    When the user logs in with username "<username>" and password "<password>"
+    Then the login error "<message>" is displayed
+
+    Examples:
+      | case             | username | password | message                                                          |
+      | invalid password | wrong    | wrong    | Usuario o contraseña incorrectos. Intentos restantes: 2          |
+      | nonexistent user | noexiste | 123456   | Usuario o contraseña incorrectos                                 |
+      | locked account   | locked   | locked   | Tu cuenta ha sido bloqueada temporalmente. Contacta con soporte. |
+
+  Scenario: The account is locked after 3 failed attempts
+    When the user logs in 3 times with username "wrong" and password "wrong"
+    Then the login error "Demasiados intentos fallidos. Tu cuenta ha sido bloqueada." is displayed
+
+  Scenario: "Remember me" keeps the session after reloading the page
+    When the user logs in with valid credentials and remembers the session
+    And the user reloads the page
+    Then the user enters the home banking as "Juan Pérez"
+
+  Scenario: Without "Remember me" the session is lost after reloading the page
+    When the user logs in with valid credentials
+    And the user enters the home banking as "Juan Pérez"
+    And the user reloads the page
+    Then the login page is displayed
+
+  @smoke
+  Scenario: Log out
+    When the user logs in with valid credentials
+    And the user logs out
+    Then the message "Sesión cerrada correctamente" is displayed
+    And the login page is displayed

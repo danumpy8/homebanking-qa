@@ -1,8 +1,8 @@
 package com.homebanking.steps;
 
 import com.homebanking.pages.LoanPage;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Entonces;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,7 +15,7 @@ public class LoanSteps {
         this.loan = loan;
     }
 
-    @Cuando("solicita un préstamo de {string} en {string} cuotas acreditado en {string}")
+    @When("the user requests a loan of {string} in {string} installments credited to {string}")
     public void request(String amount, String installments, String account) {
         loan.selectDestination(account);
         loan.fillAmount(amount);
@@ -23,22 +23,22 @@ public class LoanSteps {
         loan.submit();
     }
 
-    @Cuando("elige {string} en el préstamo de {string}")
+    @When("the user selects {string} on the loan of {string}")
     public void actionOnLoan(String action, String amount) {
         loan.clickOnLoan(amount, action);
     }
 
-    @Entonces("se lista un préstamo activo de {string}")
+    @Then("an active loan of {string} is listed")
     public void loanIsListed(String amount) {
         assertThat(loan.loanByAmount(amount)).hasCount(1);
     }
 
-    @Entonces("ya no se lista el préstamo de {string}")
+    @Then("the loan of {string} is no longer listed")
     public void loanIsNotListed(String amount) {
         assertThat(loan.loanByAmount(amount)).hasCount(0);
     }
 
-    @Entonces("el monto del préstamo es inválido")
+    @Then("the loan amount is invalid")
     public void amountIsInvalid() {
         assertThat(loan.isAmountValid()).isFalse();
         assertThat(loan.modal()).isHidden();

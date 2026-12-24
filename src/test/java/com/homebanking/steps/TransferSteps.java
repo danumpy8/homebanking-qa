@@ -1,8 +1,8 @@
 package com.homebanking.steps;
 
 import com.homebanking.pages.TransferPage;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Entonces;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -16,7 +16,7 @@ public class TransferSteps {
         this.transfer = transfer;
     }
 
-    @Cuando("completa una transferencia {string} desde {string} hacia {string} por {string}")
+    @When("the user submits a transfer {string} from {string} to {string} of {string}")
     public void fillTransfer(String type, String source, String destination, String amount) {
         transfer.selectType(type);
         transfer.selectSource(source);
@@ -29,12 +29,12 @@ public class TransferSteps {
         transfer.submit();
     }
 
-    @Entonces("el resumen de confirmación incluye {string}")
+    @Then("the confirmation summary includes {string}")
     public void summaryContains(String text) {
         assertThat(transfer.modalBody()).containsText(text);
     }
 
-    @Entonces("se muestra el error de transferencia {string}")
+    @Then("the transfer error {string} is displayed")
     public void errorIsShown(String message) {
         assertThat(transfer.error()).containsText(message);
     }

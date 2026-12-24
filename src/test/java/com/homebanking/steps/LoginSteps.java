@@ -3,9 +3,9 @@ package com.homebanking.steps;
 import com.homebanking.pages.DashboardPage;
 import com.homebanking.pages.LoginPage;
 import com.homebanking.support.Config;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Dado;
-import io.cucumber.java.es.Entonces;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.regex.Pattern;
 
@@ -21,56 +21,56 @@ public class LoginSteps {
         this.dashboard = dashboard;
     }
 
-    @Dado("que el usuario está en la página de login")
+    @Given("the user is on the login page")
     public void openLogin() {
         login.open();
     }
 
-    @Cuando("ingresa con las credenciales válidas")
+    @When("the user logs in with valid credentials")
     public void loginWithValidCredentials() {
         login.login(Config.get("user"), Config.get("password"));
     }
 
-    @Cuando("ingresa con las credenciales válidas recordando la sesión")
+    @When("the user logs in with valid credentials and remembers the session")
     public void loginRemembering() {
         login.checkRememberMe();
         loginWithValidCredentials();
     }
 
-    @Cuando("ingresa con usuario {string} y contraseña {string}")
+    @When("the user logs in with username {string} and password {string}")
     public void loginWith(String user, String password) {
         login.login(user, password);
     }
 
-    @Cuando("ingresa {int} veces con usuario {string} y contraseña {string}")
+    @When("the user logs in {int} times with username {string} and password {string}")
     public void loginTimes(int times, String user, String password) {
         for (int i = 0; i < times; i++) {
             login.login(user, password);
         }
     }
 
-    @Cuando("recarga la página")
+    @When("the user reloads the page")
     public void reload() {
         login.reload();
     }
 
-    @Cuando("cierra sesión")
+    @When("the user logs out")
     public void logout() {
         dashboard.logout();
         dashboard.confirmModal();
     }
 
-    @Entonces("accede al home banking como {string}")
+    @Then("the user enters the home banking as {string}")
     public void isLoggedInAs(String name) {
         assertThat(dashboard.userName()).hasText(name);
     }
 
-    @Entonces("se muestra el error de login {string}")
+    @Then("the login error {string} is displayed")
     public void loginErrorIsShown(String message) {
         assertThat(login.error()).containsText(message);
     }
 
-    @Entonces("se muestra la página de login")
+    @Then("the login page is displayed")
     public void loginPageIsShown() {
         assertThat(login.view()).hasClass(Pattern.compile("active"));
     }
