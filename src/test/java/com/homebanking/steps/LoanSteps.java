@@ -15,7 +15,7 @@ public class LoanSteps {
         this.loan = loan;
     }
 
-    @When("the user requests a loan of {string} in {string} installments credited to {string}")
+    @When("el usuario solicita un préstamo de {string} en {string} cuotas acreditado en {string}")
     public void request(String amount, String installments, String account) {
         loan.selectDestination(account);
         loan.fillAmount(amount);
@@ -23,22 +23,22 @@ public class LoanSteps {
         loan.submit();
     }
 
-    @When("the user selects {string} on the loan of {string}")
+    @When("el usuario elige {string} en el préstamo de {string}")
     public void actionOnLoan(String action, String amount) {
         loan.clickOnLoan(amount, action);
     }
 
-    @Then("an active loan of {string} is listed")
+    @Then("se lista un préstamo activo de {string}")
     public void loanIsListed(String amount) {
         assertThat(loan.loanByAmount(amount)).hasCount(1);
     }
 
-    @Then("the loan of {string} is no longer listed")
+    @Then("ya no se lista el préstamo de {string}")
     public void loanIsNotListed(String amount) {
         assertThat(loan.loanByAmount(amount)).hasCount(0);
     }
 
-    @Then("the loan amount is invalid")
+    @Then("el monto del préstamo es inválido")
     public void amountIsInvalid() {
         assertThat(loan.isAmountValid()).isFalse();
         assertThat(loan.modal()).isHidden();

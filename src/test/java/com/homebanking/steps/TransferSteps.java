@@ -16,7 +16,7 @@ public class TransferSteps {
         this.transfer = transfer;
     }
 
-    @When("the user submits a transfer {string} from {string} to {string} of {string}")
+    @When("el usuario completa una transferencia {string} desde {string} hacia {string} por {string}")
     public void fillTransfer(String type, String source, String destination, String amount) {
         transfer.selectType(type);
         transfer.selectSource(source);
@@ -29,12 +29,12 @@ public class TransferSteps {
         transfer.submit();
     }
 
-    @Then("the confirmation summary includes {string}")
+    @Then("el resumen de confirmación incluye {string}")
     public void summaryContains(String text) {
         assertThat(transfer.modalBody()).containsText(text);
     }
 
-    @Then("the transfer error {string} is displayed")
+    @Then("se muestra el error de transferencia {string}")
     public void errorIsShown(String message) {
         assertThat(transfer.error()).containsText(message);
     }

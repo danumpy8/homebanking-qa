@@ -1,22 +1,22 @@
 @dashboard
-Feature: Dashboard
+Feature: Panel principal
 
   Background:
-    Given the user is logged in
+    Given el usuario inició sesión
 
   @smoke
-  Scenario: The dashboard shows balances and recent transactions
-    Then the balance of "Cuenta Corriente" is "125.450,75"
-    And the balance of "Caja de Ahorro" is "89.320,50"
-    And 10 recent transactions are listed
+  Scenario: El panel muestra saldos y movimientos recientes
+    Then el saldo de "Cuenta Corriente" es "125.450,75"
+    And el saldo de "Caja de Ahorro" es "89.320,50"
+    And se listan 10 movimientos recientes
 
-  Scenario: Hide the balance of an account
-    When the user hides the balance of "Cuenta Corriente"
-    Then the balance of "Cuenta Corriente" is hidden
+  Scenario: Ocultar el saldo de una cuenta
+    When el usuario oculta el saldo de "Cuenta Corriente"
+    Then el saldo de "Cuenta Corriente" está oculto
 
-  Scenario: Reset the simulator balances
-    When the user resets the balances
-    Then the "Restablecer Simulador" modal is displayed
-    When the user confirms the operation
-    Then the message "Simulador restablecido: Fondos recargados" is displayed
-    And the balance of "Cuenta Corriente" is "500.000,00"
+  Scenario: Restablecer saldos del simulador
+    When el usuario restablece los saldos
+    Then se muestra el modal "Restablecer Simulador"
+    When el usuario confirma la operación
+    Then se muestra el mensaje "Simulador restablecido: Fondos recargados"
+    And el saldo de "Cuenta Corriente" es "500.000,00"

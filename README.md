@@ -1,6 +1,6 @@
 # Home Banking – QA Automation
 
-Pruebas E2E de <https://homebanking-demo-tests.netlify.app/> con **Java 21+ · Gradle · Playwright · Cucumber (Gherkin en inglés) · Page Object Model · Allure**.
+Pruebas E2E de <https://homebanking-demo-tests.netlify.app/> con **Java 21+ · Gradle · Playwright · Cucumber (Gherkin: palabras clave en inglés, pasos en español) · Page Object Model · Allure**.
 
 ## Ejecutar
 
@@ -28,7 +28,7 @@ src/test/java/com/homebanking
 ├── pages/                        # Page Objects (localizadores + acciones)
 └── steps/                        # Step definitions (aserciones con Playwright assertThat)
 src/test/resources
-├── features/*.feature            # Gherkin en inglés (los textos entre comillas son los del sitio)
+├── features/*.feature            # Gherkin (palabras clave en inglés, pasos en español)
 ├── junit-platform.properties     # paralelismo + plugin Allure
 └── config.properties
 ```

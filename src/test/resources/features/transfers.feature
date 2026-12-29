@@ -1,39 +1,39 @@
 @transfers
-Feature: Transfers
+Feature: Transferencias
 
   Background:
-    Given the user is logged in
-    And the user navigates to "Transferencias"
+    Given el usuario inició sesión
+    And el usuario navega a "Transferencias"
 
   @smoke
-  Scenario: Successful transfer between own accounts
-    When the user submits a transfer "Entre mis cuentas" from "Cuenta Corriente" to "Caja de Ahorro" of "1500"
-    Then the "Confirmar Transferencia" modal is displayed
-    And the confirmation summary includes "Caja de Ahorro **** **** **** 5678"
-    When the user confirms the operation
-    Then the message "Transferencia realizada exitosamente" is displayed
+  Scenario: Transferencia exitosa entre cuentas propias
+    When el usuario completa una transferencia "Entre mis cuentas" desde "Cuenta Corriente" hacia "Caja de Ahorro" por "1500"
+    Then se muestra el modal "Confirmar Transferencia"
+    And el resumen de confirmación incluye "Caja de Ahorro **** **** **** 5678"
+    When el usuario confirma la operación
+    Then se muestra el mensaje "Transferencia realizada exitosamente"
 
-  Scenario: Successful transfer to a third party
-    When the user submits a transfer "A terceros" from "Caja de Ahorro" to "0170009999888877776666" of "2500"
-    And the user confirms the operation
-    Then the message "Transferencia realizada exitosamente" is displayed
+  Scenario: Transferencia exitosa a terceros
+    When el usuario completa una transferencia "A terceros" desde "Caja de Ahorro" hacia "0170009999888877776666" por "2500"
+    And el usuario confirma la operación
+    Then se muestra el mensaje "Transferencia realizada exitosamente"
 
-  Scenario: Transferring to the same account is not allowed
-    When the user submits a transfer "Entre mis cuentas" from "Cuenta Corriente" to "Cuenta Corriente" of "100"
-    Then the transfer error "La cuenta origen y destino no pueden ser la misma" is displayed
+  Scenario: No se permite transferir a la misma cuenta
+    When el usuario completa una transferencia "Entre mis cuentas" desde "Cuenta Corriente" hacia "Cuenta Corriente" por "100"
+    Then se muestra el error de transferencia "La cuenta origen y destino no pueden ser la misma"
 
-  Scenario Outline: Rejected transfer - <case>
-    When the user submits a transfer "A terceros" from "Cuenta Corriente" to "<destination>" of "<amount>"
-    And the user confirms the operation
-    Then the transfer error "<message>" is displayed
+  Scenario Outline: Transferencia rechazada - <caso>
+    When el usuario completa una transferencia "A terceros" desde "Cuenta Corriente" hacia "<destino>" por "<monto>"
+    And el usuario confirma la operación
+    Then se muestra el error de transferencia "<mensaje>"
 
     Examples:
-      | case                   | destination            | amount | message                                                       |
-      | invalid CBU            | 12345                  | 100    | CBU o Alias de destino no válido                              |
-      | nonexistent account    | 0000000000000000000000 | 100    | La cuenta destino no existe o no puede recibir transferencias |
-      | exceeds maximum amount | 0170009999888877776666 | 60000  | El monto máximo por transferencia es $50.000                  |
+      | caso                | destino                | monto | mensaje                                                       |
+      | CBU inválido        | 12345                  | 100   | CBU o Alias de destino no válido                              |
+      | cuenta inexistente  | 0000000000000000000000 | 100   | La cuenta destino no existe o no puede recibir transferencias |
+      | supera monto máximo | 0170009999888877776666 | 60000 | El monto máximo por transferencia es $50.000                  |
 
-  Scenario: Cancel the transfer at confirmation
-    When the user submits a transfer "Entre mis cuentas" from "Cuenta Corriente" to "Caja de Ahorro" of "1500"
-    And the user cancels the operation
-    Then the confirmation modal is closed
+  Scenario: Cancelar la transferencia en la confirmación
+    When el usuario completa una transferencia "Entre mis cuentas" desde "Cuenta Corriente" hacia "Caja de Ahorro" por "1500"
+    And el usuario cancela la operación
+    Then el modal de confirmación se cierra

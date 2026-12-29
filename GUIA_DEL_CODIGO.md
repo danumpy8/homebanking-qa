@@ -21,7 +21,7 @@ Ese trabajo está repartido como en un restaurante:
 
 | Capa | En el restaurante | Qué hace |
 |---|---|---|
-| `features/` | El pedido del cliente | Dice **qué** se quiere probar, en lenguaje natural (inglés) |
+| `features/` | El pedido del cliente | Dice **qué** se quiere probar, en español |
 | `steps/` | El mesero | Recibe cada frase, pide la acción y **comprueba** el resultado |
 | `pages/` | El cocinero | Sabe **cómo** se hace: qué botón, qué campo |
 | `support/` | La cocina y el gas | Navegador, configuración, limpieza |
@@ -78,7 +78,7 @@ En el proyecto casi no hay arrays. Se usan estas estructuras, cada una por una r
 
 | Estructura | Dónde | Por qué |
 |---|---|---|
-| `Map<String, String>` | `DashboardPage`, `ClientDataSteps` | Es un **diccionario**: das una clave y devuelve un valor. En `DashboardPage` traduce "Cuenta Corriente" a `checking`; en `ClientDataSteps` recibe una tabla del `.feature` |
+| `Map<String, String>` | `DashboardPage`, `ClientDataSteps` | Es un **diccionario**: das una clave y devuelve un valor. Traduce "Cuenta Corriente" a `checking` o "Nombre" a `name` |
 | `List<Playwright>` | `BrowserManager` | Una lista que **crece**: se agrega un elemento por cada hilo |
 | `byte[]` | `Hooks` | El **único array**. Una imagen es una secuencia de bytes, y así entrega Playwright el screenshot |
 
@@ -107,15 +107,15 @@ Hay **cuatro tipos de conexión**. Si entiendes estos cuatro, entiendes el proye
 ### Conexión 1: por texto (feature → steps)
 
 ```
-transfers.feature:  And the user navigates to "Transferencias"
-CommonSteps.java:   @When("the user navigates to {string}")
+transfers.feature:  And el usuario navega a "Transferencias"
+CommonSteps.java:   @When("el usuario navega a {string}")
 ```
 
 Cucumber compara el texto de la frase con el de la anotación. Lo que está entre comillas entra en `{string}` y llega como parámetro del método. `{int}` hace lo mismo con números enteros.
 
-La palabra inicial (`Given`, `When`, `Then`, `And`) **no se usa para buscar**, solo ayuda a leer. Por eso `And the user enters the home banking as...` funciona aunque el método tenga `@Then`.
+La palabra inicial (`Given`, `When`, `Then`, `And`) **no se usa para buscar**, solo ayuda a leer. Por eso `And el usuario accede al home banking como...` funciona aunque el método tenga `@Then`.
 
-Las frases están en inglés, pero lo que va entre comillas ("Transferencias", "Cuenta Corriente") sigue en español: son los textos reales de la página, y la prueba los busca tal cual.
+Las palabras clave (`Feature`, `Scenario`, `Given`, `When`, `Then`) van en inglés y el texto de cada paso, en español. Lo que va entre comillas ("Transferencias", "Cuenta Corriente") son los textos reales de la página, y la prueba los busca tal cual.
 
 ¿Dónde busca los métodos? En el paquete que indica `junit-platform.properties`:
 
@@ -173,13 +173,13 @@ Todas las páginas extienden `BasePage`. Por eso `dashboard.confirmModal()` func
 
 ```gherkin
 Background:
-  Given the user is logged in
-  And the user navigates to "Transferencias"
+  Given el usuario inició sesión
+  And el usuario navega a "Transferencias"
 
-Scenario: Successful transfer to a third party
-  When the user submits a transfer "A terceros" from "Caja de Ahorro" to "0170009999888877776666" of "2500"
-  And the user confirms the operation
-  Then the message "Transferencia realizada exitosamente" is displayed
+Scenario: Transferencia exitosa a terceros
+  When el usuario completa una transferencia "A terceros" desde "Caja de Ahorro" hacia "0170009999888877776666" por "2500"
+  And el usuario confirma la operación
+  Then se muestra el mensaje "Transferencia realizada exitosamente"
 ```
 
 **Preparación**
@@ -194,11 +194,11 @@ Scenario: Successful transfer to a third party
 
 | Frase | Step | Página | En el navegador |
 |---|---|---|---|
-| `the user is logged in` | `CommonSteps.userIsLoggedIn()` | `LoginPage.open()` y `login()` | Abre la web, escribe y hace clic en Ingresar |
-| `the user navigates to "Transferencias"` | `CommonSteps.navigateTo()` | `BasePage.goTo()` | Clic en el menú |
-| `the user submits a transfer...` | `TransferSteps.fillTransfer()` | `TransferPage`: varios métodos | Rellena el formulario y lo envía |
-| `the user confirms the operation` | `CommonSteps.confirm()` | `BasePage.confirmModal()` | Clic en Confirmar |
-| `the message "..." is displayed` | `CommonSteps.toastIsShown()` | `BasePage.toast()` | Lee la notificación y la compara |
+| `el usuario inició sesión` | `CommonSteps.userIsLoggedIn()` | `LoginPage.open()` y `login()` | Abre la web, escribe y hace clic en Ingresar |
+| `el usuario navega a "Transferencias"` | `CommonSteps.navigateTo()` | `BasePage.goTo()` | Clic en el menú |
+| `el usuario completa una transferencia...` | `TransferSteps.fillTransfer()` | `TransferPage`: varios métodos | Rellena el formulario y lo envía |
+| `el usuario confirma la operación` | `CommonSteps.confirm()` | `BasePage.confirmModal()` | Clic en Confirmar |
+| `se muestra el mensaje "..."` | `CommonSteps.toastIsShown()` | `BasePage.toast()` | Lee la notificación y la compara |
 
 **Cierre**
 
@@ -787,7 +787,7 @@ La primera línea recibe un `boolean` y usa AssertJ. La segunda recibe un `Locat
 
 ### `CommonSteps`: ¿por qué está separada?
 
-Cucumber no permite dos métodos con la misma frase. "The user is logged in" se usa en 7 de las 8 features, así que debe vivir en un solo sitio.
+Cucumber no permite dos métodos con la misma frase. "El usuario inició sesión" se usa en 7 de las 8 features, así que debe vivir en un solo sitio.
 
 #### ¿Por qué iniciar sesión termina con una comprobación?
 
@@ -817,7 +817,7 @@ for (int i = 0; i < times; i++) {
 }
 ```
 
-Para probar el bloqueo hay que fallar 3 veces. El número viene de la frase (`logs in 3 times...`), así que se puede probar con otro sin tocar el código.
+Para probar el bloqueo hay que fallar 3 veces. El número viene de la frase (`ingresa 3 veces...`), así que se puede probar con otro sin tocar el código.
 
 #### ¿Por qué un step llama a otro método de la misma clase?
 
@@ -826,7 +826,7 @@ login.checkRememberMe();
 loginWithValidCredentials();
 ```
 
-"Logs in ... and remembers the session" es lo mismo que ingresar, con una casilla más. Reutilizar evita tener dos copias que mantener.
+"Ingresa ... recordando la sesión" es lo mismo que ingresar, con una casilla más. Reutilizar evita tener dos copias que mantener.
 
 ---
 
@@ -864,24 +864,23 @@ El mismo step se usa cuando no hay tarjetas y cuando ya hay una. En vez de supon
 
 ```java
 public void personalData(Map<String, String> expected) {
-    expected.forEach((field, value) -> assertThat(clientData.field(field)).hasText(value));
+    expected.forEach((label, value) -> assertThat(clientData.field(FIELDS.get(label))).hasText(value));
 }
 ```
 
 En el `.feature` hay una tabla de dos columnas:
 
 ```
-| name | Juan Pérez |     →  clave "name", valor "Juan Pérez"
+| Nombre | Juan Pérez |     →  clave "Nombre", valor "Juan Pérez"
 ```
 
 Cucumber la convierte en `Map` al ver ese tipo en el parámetro. Después, por cada fila:
 
-1. `clientData.field(field)` encuentra `#client-name`.
-2. `hasText(value)` lo compara con `Juan Pérez`.
+1. `FIELDS.get(label)` traduce `Nombre` a `name`, igual que en `DashboardPage`.
+2. `clientData.field(...)` encuentra `#client-name`.
+3. `hasText(value)` lo compara con `Juan Pérez`.
 
-Aquí no hace falta traducir como en `DashboardPage`, porque la primera columna ya usa el mismo nombre que el `id` del HTML.
-
-Para comprobar otro dato basta con agregar una fila.
+Para comprobar otro dato basta con agregar una fila (y su traducción en `FIELDS` si es un campo nuevo).
 
 ---
 
@@ -925,4 +924,4 @@ En `BasePage`. `DashboardPage` lo hereda.
 Cucumber, porque tiene la anotación `@After`. Ninguna clase nuestra lo llama.
 </details>
 
-**Ejercicio práctico:** pon un punto de interrupción en `TransferSteps.fillTransfer()`, cambia `headless=false` en `config.properties` y ejecuta en modo debug el escenario "Successful transfer to a third party". Avanza con *Step Into* y verás el recorrido de la sección 4 mientras el navegador se mueve.
+**Ejercicio práctico:** pon un punto de interrupción en `TransferSteps.fillTransfer()`, cambia `headless=false` en `config.properties` y ejecuta en modo debug el escenario "Transferencia exitosa a terceros". Avanza con *Step Into* y verás el recorrido de la sección 4 mientras el navegador se mueve.

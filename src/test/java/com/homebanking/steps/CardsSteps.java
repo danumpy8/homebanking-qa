@@ -14,7 +14,7 @@ public class CardsSteps {
         this.cards = cards;
     }
 
-    @When("the user generates a virtual card for {string}")
+    @When("el usuario genera una tarjeta virtual para {string}")
     public void generate(String account) {
         int before = cards.cards().count();
         cards.selectAccount(account);
@@ -22,28 +22,28 @@ public class CardsSteps {
         assertThat(cards.cards()).hasCount(before + 1);
     }
 
-    @When("the user deletes the first card")
+    @When("el usuario elimina la primera tarjeta")
     public void deleteFirst() {
         cards.deleteFirstCard();
     }
 
-    @Then("a card linked to {string} is displayed")
+    @Then("se muestra una tarjeta vinculada a {string}")
     public void cardLinkedTo(String accountSuffix) {
         assertThat(cards.cards()).hasCount(1);
         assertThat(cards.cardStatus()).containsText(accountSuffix);
     }
 
-    @Then("{int} virtual cards are listed")
+    @Then("se listan {int} tarjetas virtuales")
     public void cardsCount(int count) {
         assertThat(cards.cards()).hasCount(count);
     }
 
-    @Then("there are no virtual cards")
+    @Then("no hay tarjetas virtuales")
     public void noCards() {
         assertThat(cards.emptyState()).containsText("No tienes una tarjeta virtual activa");
     }
 
-    @Then("generating another card is not allowed")
+    @Then("no se permite generar otra tarjeta")
     public void cannotGenerate() {
         assertThat(cards.generateButton()).isHidden();
     }

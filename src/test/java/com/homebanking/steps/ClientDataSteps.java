@@ -9,18 +9,25 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public class ClientDataSteps {
 
+    private static final Map<String, String> FIELDS = Map.of(
+            "Nombre", "name",
+            "DNI", "dni",
+            "Email", "email",
+            "Teléfono", "phone",
+            "Dirección", "address");
+
     private final ClientDataPage clientData;
 
     public ClientDataSteps(ClientDataPage clientData) {
         this.clientData = clientData;
     }
 
-    @Then("the following personal data is displayed:")
+    @Then("se muestran los datos personales:")
     public void personalData(Map<String, String> expected) {
-        expected.forEach((field, value) -> assertThat(clientData.field(field)).hasText(value));
+        expected.forEach((label, value) -> assertThat(clientData.field(FIELDS.get(label))).hasText(value));
     }
 
-    @Then("{int} accounts and {int} cards are listed")
+    @Then("se listan {int} cuentas y {int} tarjetas")
     public void productsCount(int accounts, int cards) {
         assertThat(clientData.accounts()).hasCount(accounts);
         assertThat(clientData.cards()).hasCount(cards);

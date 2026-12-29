@@ -15,19 +15,19 @@ public class ServicesSteps {
         this.services = services;
     }
 
-    @When("the user selects the service {string}")
+    @When("el usuario selecciona el servicio {string}")
     public void selectService(String service) {
         services.selectService(service);
     }
 
-    @When("the user pays the service {string} from {string}")
+    @When("el usuario paga el servicio {string} desde {string}")
     public void pay(String service, String account) {
         services.selectService(service);
         services.selectAccount(account);
         services.submit();
     }
 
-    @When("the user pays the service {string} from {string} with amount {string}")
+    @When("el usuario paga el servicio {string} desde {string} por {string}")
     public void payAmount(String service, String account, String amount) {
         services.selectService(service);
         services.fillAmount(amount);
@@ -35,7 +35,7 @@ public class ServicesSteps {
         services.submit();
     }
 
-    @Then("the details of the service {string} from {string} are displayed with suggested amount {string}")
+    @Then("se muestra el detalle del servicio {string} de {string} con monto sugerido {string}")
     public void serviceDetail(String service, String company, String amount) {
         assertThat(services.details()).isVisible();
         assertThat(services.serviceName()).hasText(service);
@@ -43,17 +43,17 @@ public class ServicesSteps {
         assertThat(services.amount()).hasValue(amount);
     }
 
-    @Then("the payment confirmation is displayed")
+    @Then("se muestra la confirmación del pago")
     public void paymentConfirmed() {
         assertThat(services.success()).containsText("¡Pago Finalizado con éxito!");
     }
 
-    @Then("the user can download the receipt {string}")
+    @Then("el usuario puede descargar el comprobante {string}")
     public void downloadReceipt(String filePrefix) {
         assertThat(services.downloadReceipt().suggestedFilename()).startsWith(filePrefix).endsWith(".pdf");
     }
 
-    @Then("the payment error {string} is displayed")
+    @Then("se muestra el error de pago {string}")
     public void errorIsShown(String message) {
         assertThat(services.error()).containsText(message);
     }

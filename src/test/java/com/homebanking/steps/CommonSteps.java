@@ -22,40 +22,40 @@ public class CommonSteps {
         this.dashboard = dashboard;
     }
 
-    @Given("the user is logged in")
+    @Given("el usuario inició sesión")
     public void userIsLoggedIn() {
         login.open();
         login.login(Config.get("user"), Config.get("password"));
         assertThat(dashboard.userName()).isVisible();
     }
 
-    @When("the user navigates to {string}")
+    @When("el usuario navega a {string}")
     public void navigateTo(String menuOption) {
         assertThat(dashboard.goTo(menuOption)).hasClass(Pattern.compile("active"));
     }
 
-    @When("the user confirms the operation")
+    @When("el usuario confirma la operación")
     public void confirm() {
         dashboard.confirmModal();
     }
 
-    @When("the user cancels the operation")
+    @When("el usuario cancela la operación")
     public void cancel() {
         dashboard.cancelModal();
     }
 
-    @Then("the {string} modal is displayed")
+    @Then("se muestra el modal {string}")
     public void modalIsShown(String title) {
         assertThat(dashboard.modal()).isVisible();
         assertThat(dashboard.modalTitle()).hasText(title);
     }
 
-    @Then("the confirmation modal is closed")
+    @Then("el modal de confirmación se cierra")
     public void modalIsClosed() {
         assertThat(dashboard.modal()).isHidden();
     }
 
-    @Then("the message {string} is displayed")
+    @Then("se muestra el mensaje {string}")
     public void toastIsShown(String message) {
         assertThat(dashboard.toast()).containsText(message);
     }

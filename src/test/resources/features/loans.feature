@@ -1,37 +1,37 @@
 @loans
-Feature: Personal loans
+Feature: Préstamos personales
 
   Background:
-    Given the user is logged in
-    And the user navigates to "Préstamos"
+    Given el usuario inició sesión
+    And el usuario navega a "Préstamos"
 
   @smoke
-  Scenario: Request a loan
-    When the user requests a loan of "12345" in "12" installments credited to "Cuenta Corriente"
-    Then the "Confirmar Préstamo" modal is displayed
-    When the user confirms the operation
-    Then the message "Préstamo acreditado exitosamente" is displayed
-    And an active loan of "12.345,00" is listed
+  Scenario: Solicitar un préstamo
+    When el usuario solicita un préstamo de "12345" en "12" cuotas acreditado en "Cuenta Corriente"
+    Then se muestra el modal "Confirmar Préstamo"
+    When el usuario confirma la operación
+    Then se muestra el mensaje "Préstamo acreditado exitosamente"
+    And se lista un préstamo activo de "12.345,00"
 
-  Scenario Outline: Manage an active loan - <action>
-    When the user requests a loan of "12345" in "12" installments credited to "Cuenta Corriente"
-    And the user confirms the operation
-    And the user selects "<action>" on the loan of "12.345,00"
-    Then the "<modal>" modal is displayed
-    When the user confirms the operation
-    Then the message "<message>" is displayed
-    And the loan of "12.345,00" is no longer listed
+  Scenario Outline: Gestionar un préstamo activo - <accion>
+    When el usuario solicita un préstamo de "12345" en "12" cuotas acreditado en "Cuenta Corriente"
+    And el usuario confirma la operación
+    And el usuario elige "<accion>" en el préstamo de "12.345,00"
+    Then se muestra el modal "<modal>"
+    When el usuario confirma la operación
+    Then se muestra el mensaje "<mensaje>"
+    And ya no se lista el préstamo de "12.345,00"
 
     Examples:
-      | action      | modal                 | message                                 |
+      | accion      | modal                 | mensaje                                 |
       | Desistir    | Desistir del Préstamo | Has desistido del préstamo exitosamente |
       | Pagar Total | Cancelar Préstamo     | Préstamo cancelado exitosamente         |
 
-  Scenario Outline: An out of range amount is rejected by the form (<amount>)
-    When the user requests a loan of "<amount>" in "6" installments credited to "Caja de Ahorro"
-    Then the loan amount is invalid
+  Scenario Outline: Monto fuera de rango es rechazado por el formulario (<monto>)
+    When el usuario solicita un préstamo de "<monto>" en "6" cuotas acreditado en "Caja de Ahorro"
+    Then el monto del préstamo es inválido
 
     Examples:
-      | amount |
+      | monto  |
       | 999    |
       | 600000 |
