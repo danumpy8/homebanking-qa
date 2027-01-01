@@ -5,9 +5,12 @@ Pruebas E2E de <https://homebanking-demo-tests.netlify.app/> con **Java 21+ · G
 ## Ejecutar
 
 ```powershell
-./gradlew test                                  # toda la suite, 4 hilos en paralelo, headless
+./gradlew test                                  # toda la suite, 4 ventanas visibles en paralelo
 ./gradlew test -Ptags="@smoke"                  # por tags (@login, @transfers, @fixed-deposit, ...)
-./gradlew test -Pthreads=8 -Pbrowser=firefox -Pheadless=false
+./gradlew test -PslowMo=1500                    # más lento (milisegundos de pausa por acción)
+./gradlew test -Pthreads=1                      # una sola ventana a la vez
+./gradlew test -Pheadless=true                  # oculto y sin pausas: lo más rápido, y necesario en CI
+./gradlew test -Pbrowser=firefox                # otro navegador (sin cuadrícula: las ventanas se superponen)
 ./gradlew allureReport                          # genera build/reports/allure-report/allureReport/index.html
 ./gradlew allureServe                           # genera y abre el reporte
 ./gradlew installBrowsers                       # descarga los navegadores (opcional, útil en CI)

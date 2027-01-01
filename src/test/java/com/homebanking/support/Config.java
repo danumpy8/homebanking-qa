@@ -21,6 +21,10 @@ public final class Config {
         return Boolean.parseBoolean(get("headless"));
     }
 
+    public static double slowMo() {
+        return Double.parseDouble(get("slowMo"));
+    }
+
     public static double timeoutMs() {
         return Double.parseDouble(get("timeoutMs"));
     }

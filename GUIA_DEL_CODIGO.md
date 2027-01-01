@@ -228,12 +228,12 @@ Desde aquí, cada clase se explica por **las decisiones que toma**: qué problem
 Casi todos los `new` del proyecto son **objetos de opciones**:
 
 ```java
-return type.launch(new BrowserType.LaunchOptions().setHeadless(Config.headless()));
+BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(Config.headless());
 ```
 
 - `new BrowserType.LaunchOptions()` crea una hoja de opciones en blanco.
 - `.setHeadless(...)` rellena una casilla y devuelve la misma hoja, por eso se pueden encadenar varios `.set...`.
-- `type.launch(...)` recibe la hoja completa.
+- `type.launch(options)` recibe la hoja completa.
 
 Playwright lo hace así porque `launch` tiene muchas opciones y Java no permite escribir `launch(headless = true)`. Solo rellenas las que te interesan.
 
@@ -293,11 +293,11 @@ return System.getProperty(key, PROPS.getProperty(key));
 
 `System.getProperty(clave, alternativa)` pregunta primero si alguien dio ese valor al ejecutar. Si no, usa el del archivo. Así funciona `./gradlew test -Pbrowser=firefox`.
 
-Desde Gradle sirve para `-Pbrowser`, `-Pheadless` y `-PbaseUrl`, que son las que `build.gradle` entrega a las pruebas.
+Desde Gradle sirve para `-Pbrowser`, `-Pheadless`, `-PslowMo` y `-PbaseUrl`, que son las que `build.gradle` entrega a las pruebas.
 
-#### ¿Por qué existen `headless()` y `timeoutMs()` si ya está `get()`?
+#### ¿Por qué existen `headless()`, `slowMo()` y `timeoutMs()` si ya está `get()`?
 
-En el archivo todo es texto. Playwright pide un `boolean` y un número, así que estos métodos convierten `"true"` y `"15000"` en un solo lugar.
+En el archivo todo es texto. Playwright pide un `boolean` y números, así que estos métodos convierten `"false"` y `"15000"` en un solo lugar.
 
 ---
 
@@ -336,10 +336,27 @@ BrowserType type = switch (Config.get("browser")) {
 `BrowserType` es **el tipo de navegador, no el navegador abierto**: como elegir el modelo de auto antes de encenderlo. El `default` hace que cualquier otro valor, incluso uno mal escrito, use Chromium.
 
 ```java
-return type.launch(new BrowserType.LaunchOptions().setHeadless(Config.headless()));
+BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(Config.headless());
+if (!Config.headless()) {
+    options.setSlowMo(Config.slowMo());
+    if (type.name().equals("chromium")) options.setArgs(windowArgs());
+}
+return type.launch(options);
 ```
 
 `launch` sí lo abre y devuelve un `Browser`. `headless` decide si se ve la ventana: `true` la oculta (más rápido, y sirve en servidores sin pantalla); `false` la muestra.
+
+#### ¿Cómo se logra ver las 4 pruebas a la vez?
+
+**Problema:** sin ayuda, cada acción dura milisegundos y las 4 ventanas se abren una encima de otra.
+
+- **`setSlowMo`** hace una pausa después de cada acción. El valor está en `config.properties` (`slowMo=700`, en milisegundos): súbelo para ver más lento.
+- **`windowArgs()`** le pasa a Chromium dos opciones: el tamaño (`windowScale=0.57`, para que quepan 4) y la posición. `WINDOWS` cuenta las ventanas abiertas: la 0 va arriba a la izquierda, la 1 arriba a la derecha, y la 2 y la 3 abajo.
+- **¿Por qué `AtomicInteger` y no un `int`?** Porque los 4 hilos cuentan al mismo tiempo. Con un `int`, dos podrían leer el mismo número y sus ventanas quedarían superpuestas.
+
+La página sigue creyendo que mide 1440x900: solo se dibuja más pequeña. Por eso las pruebas no cambian. Firefox y WebKit no entienden esas dos opciones, así que con ellos las ventanas se superponen.
+
+Con `headless=true` no se aplica nada de esto: no hay ventana que mirar y la suite corre a toda velocidad.
 
 #### ¿Dónde se define la resolución?
 
@@ -924,4 +941,4 @@ En `BasePage`. `DashboardPage` lo hereda.
 Cucumber, porque tiene la anotación `@After`. Ninguna clase nuestra lo llama.
 </details>
 
-**Ejercicio práctico:** pon un punto de interrupción en `TransferSteps.fillTransfer()`, cambia `headless=false` en `config.properties` y ejecuta en modo debug el escenario "Transferencia exitosa a terceros". Avanza con *Step Into* y verás el recorrido de la sección 4 mientras el navegador se mueve.
+**Ejercicio práctico:** pon un punto de interrupción en `TransferSteps.fillTransfer()` y ejecuta en modo debug el escenario "Transferencia exitosa a terceros". Avanza con *Step Into* y verás el recorrido de la sección 4 mientras el navegador se mueve.

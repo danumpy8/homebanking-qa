@@ -37,8 +37,8 @@ allure {
 
 tasks.named('test') {
     useJUnitPlatform()
-    // Pasa -Pbrowser, -Pheadless, -Pthreads, -Ptags, -PbaseUrl a las pruebas
-    ['browser', 'headless', 'baseUrl'].each { key ->
+    // Pasa -Pbrowser, -Pheadless, -PslowMo, -Pthreads, -Ptags, -PbaseUrl a las pruebas
+    ['browser', 'headless', 'slowMo', 'baseUrl'].each { key ->
         if (project.hasProperty(key)) systemProperty key, project.property(key)
     }
     if (project.hasProperty('threads')) {
