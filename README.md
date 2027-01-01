@@ -18,6 +18,12 @@ Pruebas E2E de <https://homebanking-demo-tests.netlify.app/> con **Java 21+ · G
 
 Configuración por defecto en `src/test/resources/config.properties` (cualquier clave se puede sobrescribir con `-D`).
 
+## Integración continua
+
+Cada vez que se suben cambios a `main`, GitHub Actions ejecuta todas las pruebas (`.github/workflows/tests.yml`). También se puede lanzar a mano desde la pestaña **Actions → Pruebas E2E → Run workflow**.
+
+El reporte de Allure queda al final de cada ejecución, en **Artifacts → allure-report**: se descarga, se descomprime y se abre `index.html`. Se conserva 14 días.
+
 ## Estructura
 
 ```

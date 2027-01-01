@@ -1,0 +1,42 @@
+name: Pruebas E2E
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Instalar Chromium
+        run: ./gradlew installBrowsers --args="install --with-deps chromium"
+
+      # En el servidor no hay pantalla: headless es obligatorio
+      - name: Ejecutar todas las pruebas
+        run: ./gradlew test -Pheadless=true
+
+      # Se genera también si alguna prueba falla, que es cuando más se necesita
+      - name: Generar el reporte de Allure
+        if: ${{ !cancelled() }}
+        run: ./gradlew allureReport --single-file=true
+
+      - name: Guardar el reporte
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: build/reports/allure-report/allureReport/index.html
+          retention-days: 14
